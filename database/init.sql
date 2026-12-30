@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS auth_service;
+CREATE DATABASE IF NOT EXISTS product_service;
+CREATE DATABASE IF NOT EXISTS supplier_service;
+CREATE DATABASE IF NOT EXISTS warehouse_service;
+CREATE DATABASE IF NOT EXISTS inventory_service;
+CREATE DATABASE IF NOT EXISTS purchase_order_service;
+CREATE DATABASE IF NOT EXISTS notification_service;
+CREATE DATABASE IF NOT EXISTS user_service;

@@ -1,0 +1,1 @@
+Capstone frontend contract test PASS: fixture login, bearer header, product creation, movement, dashboard, sign-out. Backend responses were explicitly mocked; no screenshot captured.

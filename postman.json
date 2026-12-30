@@ -1,0 +1,312 @@
+{
+  "info": {
+    "name": "Smart-Inventory-Capstone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin\", \"password\": \"AdminDemo123!\"}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login successful\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"token\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create products",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"sku\": \"SKU-001\", \"name\": \"USB Cable\", \"category\": \"Electronics\", \"unitPrice\": 149, \"minimumStock\": 10}"
+        }
+      }
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create categories",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Electronics\"}"
+        }
+      }
+    },
+    {
+      "name": "List categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create suppliers",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/suppliers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Demo Supplier\", \"email\": \"supplier@example.com\", \"phone\": \"9000000000\", \"address\": \"Vijayawada\"}"
+        }
+      }
+    },
+    {
+      "name": "List suppliers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/suppliers",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create warehouses",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/warehouses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Central Warehouse\", \"location\": \"Vijayawada\", \"capacity\": 1000}"
+        }
+      }
+    },
+    {
+      "name": "List warehouses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/warehouses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create inventory",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/inventory",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"productId\": 1, \"warehouseId\": 1, \"quantity\": 12, \"minimumStock\": 10}"
+        }
+      }
+    },
+    {
+      "name": "List inventory",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/inventory",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create purchase-orders",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/purchase-orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"supplierId\": 1, \"productId\": 1, \"warehouseId\": 1, \"quantity\": 30, \"unitPrice\": 149}"
+        }
+      }
+    },
+    {
+      "name": "List purchase-orders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/purchase-orders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stock outward",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/inventory/1/movements",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"direction\": \"OUT\", \"quantity\": 3}"
+        }
+      }
+    },
+    {
+      "name": "Low stock",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/inventory/low-stock",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/inventory/report",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notifications",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Order",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/purchase-orders/1/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"ORDERED\"}"
+        }
+      }
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
