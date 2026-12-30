@@ -1,0 +1,3 @@
+package com.talentnext.app;
+import jakarta.persistence.*; import jakarta.validation.constraints.*;
+ @Entity public class Product { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotBlank @Column(unique=true) public String sku; @NotBlank public String name; @NotBlank public String category; @NotNull @PositiveOrZero public java.math.BigDecimal unitPrice; @Min(0) public int minimumStock; }

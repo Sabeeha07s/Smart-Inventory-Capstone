@@ -1,0 +1,3 @@
+package com.talentnext.app;
+import org.springframework.kafka.annotation.KafkaListener; import org.springframework.stereotype.Component; import java.time.Instant; import org.slf4j.*;
+@Component public class NotificationConsumer {final Repository repo;final Logger log=LoggerFactory.getLogger(NotificationConsumer.class);public NotificationConsumer(Repository r){repo=r;} @KafkaListener(topics={"inventory-alerts","purchase-order-events"}) public void receive(String message){Notification n=new Notification();n.message=message;n.createdAt=Instant.now();repo.save(n);log.info("Notification: {}",message);} }

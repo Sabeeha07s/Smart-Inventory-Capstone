@@ -1,0 +1,3 @@
+package com.talentnext.app;
+import jakarta.persistence.*; import jakarta.validation.constraints.*;
+ @Entity @Table(uniqueConstraints=@UniqueConstraint(columnNames={"product_id","warehouse_id"})) public class Stock { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotNull @Column(name="product_id") public Long productId; @NotNull @Column(name="warehouse_id") public Long warehouseId; @Min(0) public int quantity; @Min(0) public int minimumStock; }

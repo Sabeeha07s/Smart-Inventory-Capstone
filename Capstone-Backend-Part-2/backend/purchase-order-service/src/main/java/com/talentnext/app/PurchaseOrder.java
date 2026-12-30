@@ -1,0 +1,3 @@
+package com.talentnext.app;
+import jakarta.persistence.*; import jakarta.validation.constraints.*;
+ @Entity public class PurchaseOrder { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @NotNull public Long supplierId; @NotNull public Long productId; @NotNull public Long warehouseId; @Min(1) public int quantity; @NotNull @NotNull @PositiveOrZero public java.math.BigDecimal unitPrice; @Pattern(regexp="DRAFT|ORDERED|RECEIVED|CANCELLED") public String status="DRAFT"; }

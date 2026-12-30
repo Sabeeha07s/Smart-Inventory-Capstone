@@ -1,0 +1,3 @@
+package com.talentnext.app;
+import java.util.*; import org.springframework.stereotype.Service; import org.springframework.web.server.ResponseStatusException; import org.springframework.http.HttpStatus;
+ @Service public class BusinessService { final Repository repo; public BusinessService(Repository repo){this.repo=repo;} public List<Supplier> all(){return repo.findAll();} public Supplier get(long id){return repo.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Record not found"));} public Supplier create(Supplier value){value.id=null;return repo.save(value);} public Supplier update(long id,Supplier value){get(id);value.id=id;return repo.save(value);} public void delete(long id){repo.delete(get(id));} }

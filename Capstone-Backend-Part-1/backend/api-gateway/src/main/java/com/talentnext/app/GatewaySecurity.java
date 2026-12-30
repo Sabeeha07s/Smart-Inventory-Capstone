@@ -1,0 +1,6 @@
+package com.talentnext.app;
+import javax.crypto.spec.SecretKeySpec; import java.nio.charset.StandardCharsets; import org.springframework.beans.factory.annotation.Value; import org.springframework.context.annotation.*; import org.springframework.security.config.web.server.ServerHttpSecurity; import org.springframework.security.web.server.SecurityWebFilterChain; import org.springframework.security.oauth2.jwt.*; import org.springframework.http.HttpMethod;
+@Configuration public class GatewaySecurity {
+ @Bean ReactiveJwtDecoder decoder(@Value("${JWT_SECRET}") String secret){return NimbusReactiveJwtDecoder.withSecretKey(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8),"HmacSHA256")).build();}
+ @Bean SecurityWebFilterChain security(ServerHttpSecurity h){return h.csrf(x->x.disable()).authorizeExchange(x->x.pathMatchers(HttpMethod.OPTIONS,"/**").permitAll().pathMatchers("/api/auth/login","/actuator/health").permitAll().anyExchange().authenticated()).oauth2ResourceServer(x->x.jwt(j->{})).build();}
+}
